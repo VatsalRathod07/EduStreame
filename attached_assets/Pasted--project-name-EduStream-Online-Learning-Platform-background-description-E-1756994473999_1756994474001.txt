@@ -1,0 +1,53 @@
+{
+  "project_name": "EduStream Online Learning Platform",
+  "background": {
+    "description": "EduStream is a startup delivering interactive online courses with multimedia-rich content, user personalization, secure purchases, and real-time interactivity. The platform must be scalable, secure, and provide a smooth experience across devices."
+  },
+  "requirements": {
+    "features": [
+      {
+        "name": "Media Gallery & Playback Controls",
+        "details": "Responsive media gallery for courses with support for videos, audio, and images. Use HTML5 media APIs and Canvas API for custom overlays and playback interactivity."
+      },
+      {
+        "name": "User Preferences & Dark Mode",
+        "details": "Implement a dark mode toggle using Tailwind CSS. Persist preferences across sessions using local storage for theme consistency."
+      },
+      {
+        "name": "Authentication & Secure Purchases",
+        "details": "Build authentication flow in React with JWT. Support secure login, reusable shopping cart, and safe course purchases."
+      },
+      {
+        "name": "Real-Time Validation",
+        "details": "Use HTML5 Constraint Validation API and JavaScript for instant form validation during course sign-ups and quizzes."
+      },
+      {
+        "name": "Dashboard & Analytics",
+        "details": "Develop user dashboard with Tailwind CSS and Headless UI. Show course progress, activity history, and analytics visualizations using aggregated course and quiz data."
+      },
+      {
+        "name": "Backend Integration",
+        "details": "Backend built with Laravel + MongoDB to manage course data, users, and purchases. Expose data via secure REST API or SPA architecture with Inertia.js. Use job queues for background tasks (emails, media uploads, etc.)."
+      }
+    ]
+  },
+  "deliverables": [
+    "Functional prototype integrating at least 4 core features",
+    "Architecture and implementation report with technology choices and solutions to challenges",
+    "Codebase with clear documentation and setup instructions",
+    "Optional: demo video or live prototype link"
+  ],
+  "key_challenges": [
+    "Ensuring smooth synchronization between frontend and backend (cart, authentication states)",
+    "Implementing security for user data and payments (JWT, HTTPS, input sanitization, role-based access)",
+    "Maintaining performance with media-heavy content and background job queues",
+    "Designing for scalability with modular, reusable frontend components and maintainable backend architecture"
+  ],
+  "tech_stack": {
+    "frontend": ["React", "Tailwind CSS", "Headless UI"],
+    "backend": ["Laravel", "MongoDB", "Inertia.js (optional)", "REST API"],
+    "authentication": "JWT-based authentication",
+    "media_management": "HTML5 Media API, Canvas API",
+    "data_visualizations": "Charts / Graph libraries (e.g., Chart.js, D3.js)"
+  },
+}
