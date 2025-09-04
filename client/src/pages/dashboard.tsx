@@ -39,28 +39,28 @@ export default function Dashboard() {
   const stats = [
     {
       title: "Courses Enrolled",
-      value: dashboardStats?.coursesEnrolled || 0,
+      value: (dashboardStats as any)?.coursesEnrolled || 0,
       label: "Active Courses",
       icon: BookOpen,
       color: "bg-primary/10 text-primary",
     },
     {
       title: "Certificates",
-      value: dashboardStats?.certificatesEarned || 0,
+      value: (dashboardStats as any)?.certificatesEarned || 0,
       label: "Earned",
       icon: Award,
       color: "bg-secondary/10 text-secondary",
     },
     {
       title: "Hours Learned",
-      value: dashboardStats?.hoursLearned || 0,
+      value: (dashboardStats as any)?.hoursLearned || 0,
       label: "Total Time",
       icon: Clock,
       color: "bg-accent/10 text-accent",
     },
     {
       title: "Day Streak",
-      value: dashboardStats?.streakDays || 0,
+      value: (dashboardStats as any)?.streakDays || 0,
       label: "Current Streak",
       icon: Flame,
       color: "bg-yellow-500/10 text-yellow-500",
@@ -127,7 +127,7 @@ export default function Dashboard() {
               <CardTitle>Continue Learning</CardTitle>
             </CardHeader>
             <CardContent>
-              {enrollments.length === 0 ? (
+              {(enrollments as any[]).length === 0 ? (
                 <div className="text-center py-8" data-testid="empty-enrollments-state">
                   <p className="text-muted-foreground mb-4">You haven't enrolled in any courses yet.</p>
                   <Link href="/courses">
@@ -136,7 +136,7 @@ export default function Dashboard() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {enrollments.slice(0, 3).map((enrollment: any) => (
+                  {(enrollments as any[]).slice(0, 3).map((enrollment: any) => (
                     <div 
                       key={enrollment.id}
                       className="flex items-center space-x-4 p-4 bg-muted/30 rounded-lg"

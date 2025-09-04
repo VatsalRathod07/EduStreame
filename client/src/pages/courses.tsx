@@ -13,15 +13,15 @@ export default function Courses() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const { data: courses = [] } = useQuery({
-    queryKey: ["/api/courses", { limit: 50 }],
+    queryKey: ["/api/courses?limit=50"],
   });
 
   const { data: courseWithLessons } = useQuery({
-    queryKey: ["/api/courses", selectedCourse?.id],
+    queryKey: [`/api/courses/${selectedCourse?.id || ""}`],
     enabled: !!selectedCourse?.id,
   });
 
-  const filteredCourses = courses.filter((course: Course) =>
+  const filteredCourses = (courses as Course[]).filter((course: Course) =>
     course.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
     course.description.toLowerCase().includes(searchQuery.toLowerCase())
   );
@@ -95,12 +95,12 @@ export default function Courses() {
         )}
 
         {/* Course Player Modal */}
-        {selectedCourse && courseWithLessons && courseWithLessons.lessons && (
+        {selectedCourse && courseWithLessons && (courseWithLessons as any).lessons && (
           <CoursePlayer
             isOpen={isPlayerOpen}
             onClose={() => setIsPlayerOpen(false)}
-            course={courseWithLessons}
-            currentLesson={courseWithLessons.lessons[0]}
+            course={courseWithLessons as Course & { lessons: Lesson[] }}
+            currentLesson={(courseWithLessons as any).lessons[0]}
           />
         )}
       </div>

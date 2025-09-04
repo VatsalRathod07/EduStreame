@@ -11,11 +11,11 @@ export default function Home() {
   const [isPlayerOpen, setIsPlayerOpen] = useState(false);
 
   const { data: featuredCourses = [] } = useQuery({
-    queryKey: ["/api/courses", { featured: true, limit: 6 }],
+    queryKey: ["/api/courses?featured=true&limit=6"],
   });
 
   const { data: courseWithLessons } = useQuery({
-    queryKey: ["/api/courses", selectedCourse?.id],
+    queryKey: [`/api/courses/${selectedCourse?.id || ""}`],
     enabled: !!selectedCourse?.id,
   });
 
@@ -106,7 +106,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="courses-grid">
-            {featuredCourses.map((course: Course) => (
+            {(featuredCourses as Course[]).map((course: Course) => (
               <CourseCard
                 key={course.id}
                 course={course}
@@ -118,12 +118,12 @@ export default function Home() {
       </section>
 
       {/* Course Player Modal */}
-      {selectedCourse && courseWithLessons && courseWithLessons.lessons && (
+      {selectedCourse && courseWithLessons && (courseWithLessons as any).lessons && (
         <CoursePlayer
           isOpen={isPlayerOpen}
           onClose={() => setIsPlayerOpen(false)}
-          course={courseWithLessons}
-          currentLesson={courseWithLessons.lessons[0]}
+          course={courseWithLessons as Course & { lessons: Lesson[] }}
+          currentLesson={(courseWithLessons as any).lessons[0]}
         />
       )}
     </div>

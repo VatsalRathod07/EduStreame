@@ -87,18 +87,21 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getCourses(limit: number = 20, featured?: boolean): Promise<Course[]> {
-    let query = db
+    if (featured) {
+      return await db
+        .select()
+        .from(courses)
+        .where(and(eq(courses.isPublished, true), eq(courses.isFeatured, true)))
+        .orderBy(desc(courses.createdAt))
+        .limit(limit);
+    }
+    
+    return await db
       .select()
       .from(courses)
       .where(eq(courses.isPublished, true))
       .orderBy(desc(courses.createdAt))
       .limit(limit);
-
-    if (featured) {
-      query = query.where(and(eq(courses.isPublished, true), eq(courses.isFeatured, true)));
-    }
-
-    return await query;
   }
 
   async getCourse(id: string): Promise<Course | undefined> {

@@ -28,7 +28,7 @@ interface CartContextType {
   isLoading: boolean;
 }
 
-const CartContext = createContext<CartContextType | undefined>(undefined);
+export const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
@@ -117,13 +117,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     await checkoutMutation.mutateAsync();
   };
 
-  const total = items.reduce((sum: number, item: CartItem) => sum + parseFloat(item.course.price), 0);
-  const itemCount = items.length;
+  const total = (items as CartItem[]).reduce((sum: number, item: CartItem) => sum + parseFloat(item.course.price), 0);
+  const itemCount = (items as CartItem[]).length;
 
   return (
     <CartContext.Provider
       value={{
-        items,
+        items: items as CartItem[],
         addToCart,
         removeFromCart,
         checkout,
